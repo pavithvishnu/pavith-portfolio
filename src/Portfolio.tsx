@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin, TerminalSquare, Cpu, Radio, BrainCircuit, Boxes, Wrench, Cloud } from "lucide-react";
+import { Github, Linkedin, Mail, MapPin, ArrowLeftRight, BatteryCharging, TerminalSquare, Cpu, Radio, BrainCircuit, Boxes, Wrench, Cloud } from "lucide-react";
 import { Button } from "./components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
 import { Badge } from "./components/ui/badge";
@@ -8,10 +8,10 @@ import { Badge } from "./components/ui/badge";
 // ---- Quick data knobs (edit here without touching the UI) ----
 const PROFILE = {
   name: "Pavith Vishnu S",
-  tagline: "Embedded Systems • Edge AI • IoT",
+  tagline: "Energy Storage • Industrial IoT • Embedded Systems",
   location: "Coimbatore, India",
   about:
-    "Engineer focused on building reliable embedded systems and edge AI pipelines. I work across Rust, Python, and C, with experience in Yocto-based Linux, container runtimes, and secure, modular middleware for data acquisition, inference, and control.",
+    "Senior Software Engineer working on battery energy storage systems (BESS) and industrial connectivity. I work across Rust, Python, and C, with a background in embedded Linux, edge computing, and IoT, from field devices to the cloud.",
   links: {
     github: "https://github.com/pavithvishnu",
     linkedin: "https://www.linkedin.com/in/pavithvishnu",
@@ -21,13 +21,16 @@ const PROFILE = {
 };
 
 const SKILLS = [
+  { icon: <BatteryCharging className="w-4 h-4" />, text: "Battery Energy Storage (BESS)" },
+  { icon: <Radio className="w-4 h-4" />, text: "Modbus / OPC UA / MQTT" },
+  { icon: <ArrowLeftRight className="w-4 h-4" />, text: "Protocol Conversion" },
   { icon: <Cpu className="w-4 h-4" />, text: "Embedded C / C" },
   { icon: <TerminalSquare className="w-4 h-4" />, text: "Rust" },
   { icon: <TerminalSquare className="w-4 h-4" />, text: "Python" },
   { icon: <Boxes className="w-4 h-4" />, text: "RTOS /Zephyr" },
   { icon: <Boxes className="w-4 h-4" />, text: "Containers" },
   { icon: <Wrench className="w-4 h-4" />, text: "Yocto / Buildroot" },
-  { icon: <Radio className="w-4 h-4" />, text: "MQTT / HTTP / Modbus / LORAWAN" },
+  { icon: <Radio className="w-4 h-4" />, text: "HTTP / LoRaWAN" },
   { icon: <Cloud className="w-4 h-4" />, text: "Azure IOT / AWS IOT Core / Eclipse IOT " },
   { icon: <BrainCircuit className="w-4 h-4" />, text: "TensorFlow • Edge AI" },
   { icon: <BrainCircuit className="w-4 h-4" />, text: "Solution Architecture / Microservice Orchestration /Data Flow Management" },
@@ -35,9 +38,19 @@ const SKILLS = [
 
 const EXPERIENCE = [
   {
+    role: "Senior Software Engineer",
+    org: "Fluence Energy",
+    period: "Dec 2025 – Present",
+    points: [
+      "Working on software for battery energy storage systems (BESS).",
+      "Hands-on with industrial protocols: Modbus, OPC UA, and MQTT.",
+      "Working on protocol conversion between industrial and messaging protocols."
+    ],
+  },
+  {
     role: "Principal Engineer",
     org: "TinkerBlox Technology Private Limited",
-    period: "Oct 2023 – Present",
+    period: "Oct 2023 – 2025",
     points: [
       "A technology company focusing on embedded and edge solutions",
       "Increased efficiency by 30% by leading and designing development of a runtime alternative Docker/podman for embedded and edge devices.",
@@ -79,7 +92,7 @@ const EXPERIENCE = [
     org: "TBI @ KEC",
     period: "Mar 2019 – Feb 2021",
     points: [
-      "Enhanced wildlife preservation efforts, reducing animal distress incidents by {90%} by developing real-time monitoring systems.",
+      "Enhanced wildlife preservation efforts, reducing animal distress incidents by 90% by developing real-time monitoring systems.",
       "Conducted customer validation and prototype deployments across multiple field sites.",
       "Applied LoRaWAN and TensorFlow transfer learning for classification-based monitoring."
     ],
@@ -98,32 +111,18 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    title: "Edge Middleware (Rust Core + C Adapters)",
+    title: "OpenFriday",
     desc:
-      "Scalable, modular middleware with dynamic connectors, rule engine, diagnostics, OTA, and encrypted storage. Runs on HPC and SDV targets.",
-    tags: ["Rust", "C", "Containerd", "CNI", "SQLite", "DDS"],
-    link: "#",
+      "A private, on-device personal assistant for Android phones and Wear OS watches, built for India. It tracks expenses, investments, and health, controls a smart home, and answers by voice.",
+    tags: ["Kotlin", "Android", "Wear OS", "On-device AI"],
+    link: "https://github.com/pavithvishnu/openfriday",
   },
   {
-    title: "AC Energy Optimizer",
+    title: "IndiMQ",
     desc:
-      "Time-series model predicts usage patterns and auto-sets temperature, fan speed, and mode to reduce power while maintaining comfort.",
-    tags: ["Python", "TensorFlow", "Time Series", "Edge"],
-    link: "#",
-  },
-  {
-    title: "Object Detection on Yocto",
-    desc:
-      "Deployed TensorFlow-based object classification on embedded camera; optimized pipelines and memory footprint for real-time performance.",
-    tags: ["Yocto", "TensorFlow", "OpenCV", "SBC"],
-    link: "#",
-  },
-  {
-    title: "ROS + DDS Dataflow",
-    desc:
-      "Modular node-based dataflow with YAML configs, dynamic loading, and robust interprocess communication via DDS.",
-    tags: ["ROS", "DDS", "YAML", "Edge"],
-    link: "#",
+      "An MQTT 3.1.1 and 5 broker written in Rust for edge and cloud. It ships as a single binary with on-disk persistence, clustering, a SQL rule engine, and Sparkplug B support.",
+    tags: ["Rust", "MQTT 5", "Sparkplug B", "Edge"],
+    link: "https://github.com/kovaiedge/indiMQ",
   },
 ];
 
@@ -167,10 +166,11 @@ export default function Portfolio() {
               <div className="text-xs text-zinc-400">{PROFILE.tagline}</div>
             </div>
           </div>
-          <nav className="hidden sm:flex items-center gap-3">
+          <nav className="hidden md:flex items-center gap-3">
             <a href="#about" className="text-sm text-zinc-300 hover:text-white">About</a>
             <a href="#skills" className="text-sm text-zinc-300 hover:text-white">Skills</a>
             <a href="#experience" className="text-sm text-zinc-300 hover:text-white">Experience</a>
+            <a href="#projects" className="text-sm text-zinc-300 hover:text-white">Projects</a>
             <a href="#certifications" className="text-sm text-zinc-300 hover:text-white">Certification</a>
             <a href="#patent" className="text-sm text-zinc-300 hover:text-white">Patent</a>
             <a href="#contact" className="text-sm text-zinc-300 hover:text-white">Contact</a>
@@ -234,7 +234,7 @@ export default function Portfolio() {
         <div className={container}>
           {sectionTitle("About")}
           <p className="mt-4 text-zinc-300 max-w-3xl">
-            I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows that make AI-in-the-loop decisions reliable at the edge. Recently, I've been building a Rust core with C adapters, containerized services, and schema-driven configs to scale across devices.
+            I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows. I currently work on battery energy storage systems at Fluence Energy. Outside work, I build open-source software: IndiMQ, an MQTT broker written in Rust, and OpenFriday, a private assistant for Android.
           </p>
         </div>
       </section>
@@ -282,10 +282,10 @@ export default function Portfolio() {
       </section>
 
       {/* Projects */}
-      {/* <section id="projects" className="py-10 border-t border-zinc-800/60">
+      <section id="projects" className="py-10 border-t border-zinc-800/60">
         <div className={container}>
-          {sectionTitle("Projects")}
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {sectionTitle("Open-Source Projects")}
+          <div className="mt-6 grid md:grid-cols-2 gap-6">
             {PROJECTS.map((p, i) => (
               <motion.a
                 key={i}
@@ -315,7 +315,7 @@ export default function Portfolio() {
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* Certifications */}
       <section id="certifications" className="py-10 border-t border-zinc-800/60">
