@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronDown, Github, Linkedin, Mail, MapPin, Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, MapPin, Menu, X, ArrowLeftRight, BatteryCharging, TerminalSquare, Cpu, Radio, BrainCircuit, Boxes, Wrench, Cloud } from "lucide-react";
 import { ButtonLink } from "./components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
 import { Badge } from "./components/ui/badge";
 
 // ---- Quick data knobs (edit here without touching the UI) ----
 const PROFILE = {
   name: "Pavith Vishnu S",
-  role: "Senior Software Engineer at Fluence Energy",
+  tagline: "BESS • Industrial IoT • Embedded",
   location: "Coimbatore, India",
   about:
-    "I work on battery energy storage systems (BESS) and industrial connectivity. I work across Rust, Python, and C, with a background in embedded Linux, edge computing, and IoT, from field devices to the cloud.",
+    "Senior Software Engineer working on battery energy storage systems (BESS) and industrial connectivity. I work across Rust, Python, and C, with a background in embedded Linux, edge computing, and IoT, from field devices to the cloud.",
   links: {
     github: "https://github.com/pavithvishnu",
     linkedin: "https://www.linkedin.com/in/pavithvishnu",
@@ -18,12 +20,20 @@ const PROFILE = {
   }
 };
 
-// Ordered as data travels: from the device, over the network, to the edge and the cloud.
 const SKILLS = [
-  { stage: "Device", items: ["Embedded C", "Zephyr / RTOS", "Yocto / Buildroot"] },
-  { stage: "Network", items: ["Modbus", "OPC UA", "MQTT", "HTTP", "LoRaWAN", "Protocol conversion"] },
-  { stage: "Edge", items: ["Rust", "Python", "Containers", "TensorFlow / Edge AI"] },
-  { stage: "Cloud", items: ["Azure IoT", "AWS IoT Core", "Eclipse IoT", "Solution architecture", "Microservice orchestration", "Data flow management"] },
+  { icon: <BatteryCharging className="w-4 h-4" />, text: "Battery Energy Storage (BESS)" },
+  { icon: <Radio className="w-4 h-4" />, text: "Modbus / OPC UA / MQTT" },
+  { icon: <ArrowLeftRight className="w-4 h-4" />, text: "Protocol Conversion" },
+  { icon: <Cpu className="w-4 h-4" />, text: "Embedded C / C" },
+  { icon: <TerminalSquare className="w-4 h-4" />, text: "Rust" },
+  { icon: <TerminalSquare className="w-4 h-4" />, text: "Python" },
+  { icon: <Boxes className="w-4 h-4" />, text: "RTOS /Zephyr" },
+  { icon: <Boxes className="w-4 h-4" />, text: "Containers" },
+  { icon: <Wrench className="w-4 h-4" />, text: "Yocto / Buildroot" },
+  { icon: <Radio className="w-4 h-4" />, text: "HTTP / LoRaWAN" },
+  { icon: <Cloud className="w-4 h-4" />, text: "Azure IOT / AWS IOT Core / Eclipse IOT " },
+  { icon: <BrainCircuit className="w-4 h-4" />, text: "TensorFlow • Edge AI" },
+  { icon: <BrainCircuit className="w-4 h-4" />, text: "Solution Architecture / Microservice Orchestration /Data Flow Management" },
 ];
 
 const EXPERIENCE = [
@@ -129,205 +139,249 @@ const PATENT = [
 const NAV = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#certifications", label: "Certification" },
   { href: "#patent", label: "Patent" },
   { href: "#contact", label: "Contact" },
 ];
 
-// Roles after this many are collapsed until opened.
-const OPEN_ROLES = 3;
-
 // ---- UI helpers ----
-const container = "max-w-6xl mx-auto px-5 sm:px-8";
-
-function Section({ id, title, className = "", children }: { id: string; title: string; className?: string; children: React.ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`py-14 sm:py-20 ${className}`}>
-      <div className={container}>
-        <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h2>
-        {children}
-      </div>
-    </section>
-  );
-}
-
-function Points({ points }: { points: string[] }) {
-  return (
-    <ul className="mt-4 list-disc pl-5 space-y-2 text-muted marker:text-accent max-w-prose">
-      {points.map((p) => <li key={p}>{p}</li>)}
-    </ul>
-  );
-}
-
-function Header() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  return (
-    <header className="sticky top-0 z-50 bg-brand text-white dark:border-b dark:border-line">
-      <div className={`${container} h-16 flex items-center justify-between gap-4`}>
-        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-3 font-semibold">
-          <img src="/web-app-manifest-192x192.png" alt="" width={36} height={36} className="rounded-lg" />
-          {PROFILE.name}
-        </a>
-        <nav aria-label="Main" className="hidden md:flex gap-1">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="px-3 py-2.5 rounded-lg text-sm text-white/85 hover:text-white hover:bg-white/10">{n.label}</a>
-          ))}
-        </nav>
-        <button
-          type="button"
-          className="md:hidden size-11 -mr-2 grid place-items-center rounded-lg hover:bg-white/10"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="md:hidden absolute inset-x-0 top-full bg-brand border-y border-white/15 px-5 pb-4 shadow-lg">
-        {NAV.map((n) => (
-          <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lg">{n.label}</a>
-        ))}
-      </nav>
-    </header>
-  );
-}
+const container = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
+const sectionTitle = (t: string) => (
+  <motion.h2
+    className="text-2xl sm:text-3xl font-semibold tracking-tight"
+    initial={{ opacity: 0, y: 8 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5 }}
+  >
+    {t}
+  </motion.h2>
+);
 
 export default function Portfolio() {
-  return (
-    <div id="top">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:m-2 focus:px-4 focus:py-3 focus:rounded-lg focus:bg-white focus:text-zinc-900">Skip to content</a>
-      <Header />
+  const [menuOpen, setMenuOpen] = useState(false);
 
-      <main id="main">
-        {/* Hero */}
-        <section className="bg-brand text-white">
-          <div className={`${container} py-12 md:py-20 flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between md:gap-12`}>
-            <div className="md:max-w-xl">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">{PROFILE.name}</h1>
-              <p className="mt-4 text-lg font-semibold text-highlight">{PROFILE.role}</p>
-              <p className="mt-4 text-white/90 text-lg leading-relaxed max-w-prose">{PROFILE.about}</p>
-              <p className="mt-4 inline-flex items-center gap-1.5 text-white/80"><MapPin className="w-4 h-4" aria-hidden /> {PROFILE.location}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="#projects" variant="light">See my projects</ButtonLink>
-                <ButtonLink href={PROFILE.links.resume} target="_blank" rel="noreferrer" variant="outline-light">Download resume</ButtonLink>
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 text-zinc-100">
+      {/* Header / Hero */}
+      <header className="border-b border-zinc-800/60 sticky top-0 backdrop-blur supports-[backdrop-filter]:bg-zinc-950/70 z-50">
+        <div className={`${container} py-4 flex items-center justify-between`}>
+          <div className="flex items-center gap-3">
+            <div className="size-9 shrink-0 rounded-2xl bg-zinc-800 grid place-items-center">
+              <img src="/web-app-manifest-512x512.png" alt="icon" className="w-9 h-9 rounded-lg" />
+
+            </div>
+            <div>
+              <div className="text-base font-semibold">{PROFILE.name}</div>
+              <div className="text-xs text-zinc-400">{PROFILE.tagline}</div>
+            </div>
+          </div>
+          <nav aria-label="Main" className="hidden md:flex items-center gap-3">
+            {NAV.map((n) => (
+              <a key={n.href} href={n.href} className="text-sm text-zinc-300 hover:text-white">{n.label}</a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="md:hidden size-11 -mr-2 grid place-items-center rounded-xl text-zinc-300 hover:text-white hover:bg-zinc-800"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+        <nav id="mobile-menu" aria-label="Main" hidden={!menuOpen} className="md:hidden absolute inset-x-0 top-full bg-zinc-950 border-y border-zinc-800 px-4 sm:px-6 py-2">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} onClick={() => setMenuOpen(false)} className="block py-3 text-zinc-200 hover:text-white">{n.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-14 sm:py-20">
+        <div className={container}>
+          <motion.div
+            className="grid md:grid-cols-2 gap-8 items-center"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div>
+              <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
+                Hi, I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">{PROFILE.name}</span>
+              </h1>
+              <p className="mt-4 text-zinc-300 text-base sm:text-lg max-w-prose">
+                {PROFILE.about}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <ButtonLink href={PROFILE.links.resume} target="_blank" rel="noreferrer">Download Resume</ButtonLink>
+                <ButtonLink variant="secondary" href="#experience">View Experience</ButtonLink>
+              </div>
+              <div className="mt-6 flex items-center gap-4 text-zinc-300">
+                <span className="inline-flex items-center gap-1 text-sm"><MapPin className="w-4 h-4" /> {PROFILE.location}</span>
+                <a href={PROFILE.links.github} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="GitHub"><Github className="w-5 h-5" /></a>
+                <a href={PROFILE.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="LinkedIn"><Linkedin className="w-5 h-5" /></a>
+                <a href={PROFILE.links.email} className="hover:text-white" aria-label="Email"><Mail className="w-5 h-5" /></a>
               </div>
             </div>
-            <img
-              src="/me-portrait.webp"
-              alt={`Portrait of ${PROFILE.name}`}
-              width={800}
-              height={1000}
-              className="size-32 rounded-2xl object-cover object-top md:w-72 md:h-auto lg:w-[22rem] md:shrink-0 md:rounded-3xl"
-            />
-          </div>
-        </section>
+            <div className="relative">
+              <motion.div
+                className="aspect-square rounded-3xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/10 border border-zinc-800 p-1"
+                initial={{ scale: 0.95, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.8 }}
+              >
+                <div className="h-full w-full rounded-2xl bg-zinc-900 grid place-items-center overflow-hidden">
+                  <img
+                    src="/me.jpg" 
+                    alt="My Photo" 
+                    className="w-full h-full object-cover rounded-2xl"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
-        <Section id="about" title="About" className="dark:pt-0">
-          <p className="mt-5 text-xl leading-relaxed max-w-3xl">
+      {/* About */}
+      <section id="about" className="py-10 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("About")}
+          <p className="mt-4 text-zinc-300 max-w-3xl">
             I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows. I currently work on battery energy storage systems at Fluence Energy. Outside work, I build open-source software: IndiMQ, an MQTT broker written in Rust, and OpenFriday, a private assistant for Android.
           </p>
-        </Section>
-
-        <Section id="skills" title="Skills" className="bg-surface">
-          <p className="mt-4 text-muted text-lg">What I work with, from the device to the cloud, including battery energy storage (BESS).</p>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {SKILLS.map((s, i) => (
-              <li key={s.stage}>
-                <div className="flex items-center gap-3">
-                  <span className="size-3 rounded-full bg-accent" aria-hidden />
-                  <h3 className="text-xl font-bold">{s.stage}</h3>
-                  {i < SKILLS.length - 1 && <span className="hidden lg:block h-0.5 flex-1 -mr-8 bg-line" aria-hidden />}
-                </div>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {s.items.map((t) => <li key={t}><Badge>{t}</Badge></li>)}
-                </ul>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="projects" title="Open-source projects">
-          <div className="mt-8 grid md:grid-cols-2 gap-6">
-            {PROJECTS.map((p) => (
-              <a key={p.title} href={p.link} target="_blank" rel="noreferrer" className="group flex flex-col rounded-2xl bg-surface border border-line p-6 sm:p-8 hover:border-accent transition-colors">
-                <h3 className="text-2xl font-bold flex items-center justify-between gap-3">
-                  {p.title}
-                  <ArrowUpRight className="w-6 h-6 shrink-0" aria-hidden />
-                </h3>
-                <p className="mt-3 text-muted leading-relaxed">{p.desc}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tags.map((t) => <Badge key={t}>{t}</Badge>)}
-                </div>
-                <span className="mt-auto pt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline underline-offset-4"><Github className="w-4 h-4" aria-hidden /> View on GitHub</span>
-              </a>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="experience" title="Experience" className="bg-surface">
-          <ol className="mt-8 divide-y divide-line border-y border-line">
-            {EXPERIENCE.map((e, i) => (
-              <li key={e.org} className="py-7 grid md:grid-cols-[12rem_minmax(0,1fr)] gap-x-10 gap-y-1">
-                <div className="text-muted md:pt-1">{e.period}</div>
-                {i < OPEN_ROLES ? (
-                  <div>
-                    <h3 className="text-xl font-bold">{e.role}</h3>
-                    <div className="font-medium text-accent">{e.org}</div>
-                    <Points points={e.points} />
-                  </div>
-                ) : (
-                  <details className="group">
-                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-4">
-                      <span>
-                        <span role="heading" aria-level={3} className="block text-xl font-bold">{e.role}</span>
-                        <span className="block font-medium text-accent">{e.org}</span>
-                      </span>
-                      <ChevronDown className="w-6 h-6 mt-1 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
-                    </summary>
-                    <Points points={e.points} />
-                  </details>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <div className={`${container} grid md:grid-cols-2 gap-x-16 gap-y-12 py-14 sm:py-20`}>
-          <section id="patent" aria-labelledby="patent-title">
-            <h2 id="patent-title" className="text-3xl font-bold tracking-tight">Patent</h2>
-            {PATENT.map((p) => <p key={p} className="mt-5 text-muted leading-relaxed">{p}</p>)}
-          </section>
-          <section id="certifications" aria-labelledby="certifications-title">
-            <h2 id="certifications-title" className="text-3xl font-bold tracking-tight">Certifications</h2>
-            <ul className="mt-5 space-y-4 text-muted leading-relaxed">
-              {CERTS.map((c) => <li key={c}>{c}</li>)}
-            </ul>
-          </section>
         </div>
-      </main>
+      </section>
 
-      <footer id="contact" className="bg-brand text-white dark:border-t dark:border-line py-14 sm:py-20">
+      {/* Skills */}
+      <section id="skills" className="py-10 border-t border-zinc-800/60">
         <div className={container}>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Contact</h2>
-          <p className="mt-4 text-lg text-white/90 max-w-prose">Get in touch about industrial IoT, MQTT, or my open-source projects.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={PROFILE.links.email} variant="light"><Mail className="w-4 h-4" aria-hidden /> Email me</ButtonLink>
-            <ButtonLink href={PROFILE.links.linkedin} target="_blank" rel="noreferrer" variant="outline-light"><Linkedin className="w-4 h-4" aria-hidden /> LinkedIn</ButtonLink>
-            <ButtonLink href={PROFILE.links.github} target="_blank" rel="noreferrer" variant="outline-light"><Github className="w-4 h-4" aria-hidden /> GitHub</ButtonLink>
+          {sectionTitle("Core Skills")}
+          <div className="mt-6 flex flex-wrap gap-2">
+            {SKILLS.map((s, i) => (
+              <Badge key={i} className="rounded-xl px-3 py-1.5 flex items-center gap-1">
+                {s.icon}
+                <span className="text-sm">{s.text}</span>
+              </Badge>
+            ))}
           </div>
-          <p className="mt-12 text-sm text-white/75">© {new Date().getFullYear()} {PROFILE.name}</p>
         </div>
-      </footer>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="py-10 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("Experience")}
+          <div className="mt-6 grid md:grid-cols-2 gap-6">
+            {EXPERIENCE.map((e, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}>
+                <Card className="rounded-2xl">
+                  <CardHeader>
+                    <CardTitle className="text-lg flex items-center justify-between gap-4">
+                      <span>{e.role}</span>
+                      <span className="text-xs text-zinc-400 shrink-0">{e.period}</span>
+                    </CardTitle>
+                    <div className="text-sm text-zinc-400">{e.org}</div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc pl-5 space-y-2 text-zinc-300 text-sm">
+                      {e.points.map((p, j) => <li key={j}>{p}</li>)}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="py-10 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("Open-Source Projects")}
+          <div className="mt-6 grid md:grid-cols-2 gap-6">
+            {PROJECTS.map((p, i) => (
+              <motion.a
+                key={i}
+                href={p.link}
+                target={p.link.startsWith("http") ? "_blank" : undefined}
+                rel={p.link.startsWith("http") ? "noreferrer" : undefined}
+                className="block"
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: i * 0.04 }}
+              >
+                <Card className="h-full">
+                  <CardHeader>
+                    <CardTitle className="text-lg">{p.title}</CardTitle>
+                    <p className="text-sm text-zinc-400">{p.desc}</p>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {p.tags.map((t, k) => (
+                        <Badge key={k}>{t}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications */}
+      <section id="certifications" className="py-10 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("Certifications")}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {CERTS.map((c, i) => (
+              <Badge key={i}>{c}</Badge>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Patent */}
+      <section id="patent" className="py-10 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("Patent")}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {PATENT.map((c, i) => (
+              <Badge key={i}>{c}</Badge>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-14 border-t border-zinc-800/60">
+        <div className={container}>
+          {sectionTitle("Contact")}
+          <p className="mt-4 text-zinc-300 max-w-2xl">
+            Get in touch about industrial IoT, MQTT, or my open-source projects.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <ButtonLink href={PROFILE.links.email}><Mail className="w-4 h-4" /> Email Me</ButtonLink>
+            <ButtonLink variant="secondary" href={PROFILE.links.linkedin} target="_blank" rel="noreferrer"><Linkedin className="w-4 h-4" /> LinkedIn</ButtonLink>
+            <ButtonLink variant="secondary" href={PROFILE.links.github} target="_blank" rel="noreferrer"><Github className="w-4 h-4" /> GitHub</ButtonLink>
+          </div>
+          <div className="mt-8 text-xs text-zinc-500">© {new Date().getFullYear()} {PROFILE.name}. Built with React + Tailwind.</div>
+        </div>
+      </section>
     </div>
   );
 }

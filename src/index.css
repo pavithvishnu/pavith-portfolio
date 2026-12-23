@@ -1,60 +1,12 @@
-@import "@fontsource-variable/archivo";
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Colours as RGB channels so Tailwind opacity utilities work. Dark values follow the device setting and use one
-   charcoal ground throughout: --brand matches --page, and teal is only an accent. */
 :root {
-  color-scheme: light dark;
-  --page: 255 255 255;
-  --surface: 238 246 245;
-  --ink: 14 32 34;
-  --muted: 68 90 92;
-  --line: 203 221 220;
-  --accent: 10 106 108;
-  --brand: 11 74 79;
-  --highlight: 255 190 150;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --highlight: 116 207 200;
-    --brand: 19 25 28;
-    --accent: 116 207 200;
-    --line: 48 60 66;
-    --muted: 172 185 189;
-    --ink: 236 241 242;
-    --surface: 26 34 38;
-    --page: 19 25 28;
-  }
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
-  }
-  body {
-    @apply bg-page text-ink font-sans antialiased;
-  }
-  :focus-visible {
-    outline: 3px solid rgb(var(--accent));
-    outline-offset: 3px;
-  }
-  header :focus-visible,
-  footer :focus-visible,
-  .bg-brand :focus-visible {
-    outline-color: rgb(var(--highlight));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
+/* Keep section headings clear of the sticky header. */
+html {
+  scroll-padding-top: 4.5rem;
 }
