@@ -1,17 +1,15 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, MapPin, TerminalSquare, Cpu, Radio, BrainCircuit, Boxes, Wrench, Cloud } from "lucide-react";
-import { Button } from "./components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
+import React, { useEffect, useState } from "react";
+import { ArrowUpRight, ChevronDown, Github, Linkedin, Mail, MapPin, Menu, X } from "lucide-react";
+import { ButtonLink } from "./components/ui/button";
 import { Badge } from "./components/ui/badge";
 
 // ---- Quick data knobs (edit here without touching the UI) ----
 const PROFILE = {
   name: "Pavith Vishnu S",
-  tagline: "Embedded Systems • Edge AI • IoT",
+  role: "Senior Software Engineer at Fluence Energy",
   location: "Coimbatore, India",
   about:
-    "Engineer focused on building reliable embedded systems and edge AI pipelines. I work across Rust, Python, and C, with experience in Yocto-based Linux, container runtimes, and secure, modular middleware for data acquisition, inference, and control.",
+    "I work on battery energy storage systems (BESS) and industrial connectivity. I work across Rust, Python, and C, with a background in embedded Linux, edge computing, and IoT, from field devices to the cloud.",
   links: {
     github: "https://github.com/pavithvishnu",
     linkedin: "https://www.linkedin.com/in/pavithvishnu",
@@ -20,24 +18,29 @@ const PROFILE = {
   }
 };
 
+// Ordered as data travels: from the device, over the network, to the edge and the cloud.
 const SKILLS = [
-  { icon: <Cpu className="w-4 h-4" />, text: "Embedded C / C" },
-  { icon: <TerminalSquare className="w-4 h-4" />, text: "Rust" },
-  { icon: <TerminalSquare className="w-4 h-4" />, text: "Python" },
-  { icon: <Boxes className="w-4 h-4" />, text: "RTOS /Zephyr" },
-  { icon: <Boxes className="w-4 h-4" />, text: "Containers" },
-  { icon: <Wrench className="w-4 h-4" />, text: "Yocto / Buildroot" },
-  { icon: <Radio className="w-4 h-4" />, text: "MQTT / HTTP / Modbus / LORAWAN" },
-  { icon: <Cloud className="w-4 h-4" />, text: "Azure IOT / AWS IOT Core / Eclipse IOT " },
-  { icon: <BrainCircuit className="w-4 h-4" />, text: "TensorFlow • Edge AI" },
-  { icon: <BrainCircuit className="w-4 h-4" />, text: "Solution Architecture / Microservice Orchestration /Data Flow Management" },
+  { stage: "Device", items: ["Embedded C", "Zephyr / RTOS", "Yocto / Buildroot"] },
+  { stage: "Network", items: ["Modbus", "OPC UA", "MQTT", "HTTP", "LoRaWAN", "Protocol conversion"] },
+  { stage: "Edge", items: ["Rust", "Python", "Containers", "TensorFlow / Edge AI"] },
+  { stage: "Cloud", items: ["Azure IoT", "AWS IoT Core", "Eclipse IoT", "Solution architecture", "Microservice orchestration", "Data flow management"] },
 ];
 
 const EXPERIENCE = [
   {
+    role: "Senior Software Engineer",
+    org: "Fluence Energy",
+    period: "Dec 2025 – Present",
+    points: [
+      "Working on software for battery energy storage systems (BESS).",
+      "Hands-on with industrial protocols: Modbus, OPC UA, and MQTT.",
+      "Working on protocol conversion between industrial and messaging protocols."
+    ],
+  },
+  {
     role: "Principal Engineer",
     org: "TinkerBlox Technology Private Limited",
-    period: "Oct 2023 – Present",
+    period: "Oct 2023 – Dec 2025",
     points: [
       "A technology company focusing on embedded and edge solutions",
       "Increased efficiency by 30% by leading and designing development of a runtime alternative Docker/podman for embedded and edge devices.",
@@ -66,7 +69,7 @@ const EXPERIENCE = [
   {
     role: "Freelancer - Embedded and IoT Developer",
     org: "Duplex Healthcare (Australia)",
-    period: "Mar 2021 & Dec 2020",
+    period: "Dec 2020 – Mar 2021",
     points: [
       "Integrated sensors with Heltec LoRa boards and implemented data calibration and AWS IoT Core integration.",
       "Expanded LoRaWAN coverage and enabled TTN integration for healthcare IoT solutions.",
@@ -79,7 +82,7 @@ const EXPERIENCE = [
     org: "TBI @ KEC",
     period: "Mar 2019 – Feb 2021",
     points: [
-      "Enhanced wildlife preservation efforts, reducing animal distress incidents by {90%} by developing real-time monitoring systems.",
+      "Enhanced wildlife preservation efforts, reducing animal distress incidents by 90% by developing real-time monitoring systems.",
       "Conducted customer validation and prototype deployments across multiple field sites.",
       "Applied LoRaWAN and TensorFlow transfer learning for classification-based monitoring."
     ],
@@ -98,32 +101,18 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    title: "Edge Middleware (Rust Core + C Adapters)",
+    title: "OpenFriday",
     desc:
-      "Scalable, modular middleware with dynamic connectors, rule engine, diagnostics, OTA, and encrypted storage. Runs on HPC and SDV targets.",
-    tags: ["Rust", "C", "Containerd", "CNI", "SQLite", "DDS"],
-    link: "#",
+      "A private, on-device personal assistant for Android phones and Wear OS watches, built for India. It tracks expenses, investments, and health, controls a smart home, and answers by voice.",
+    tags: ["Kotlin", "Android", "Wear OS", "On-device AI"],
+    link: "https://github.com/pavithvishnu/openfriday",
   },
   {
-    title: "AC Energy Optimizer",
+    title: "IndiMQ",
     desc:
-      "Time-series model predicts usage patterns and auto-sets temperature, fan speed, and mode to reduce power while maintaining comfort.",
-    tags: ["Python", "TensorFlow", "Time Series", "Edge"],
-    link: "#",
-  },
-  {
-    title: "Object Detection on Yocto",
-    desc:
-      "Deployed TensorFlow-based object classification on embedded camera; optimized pipelines and memory footprint for real-time performance.",
-    tags: ["Yocto", "TensorFlow", "OpenCV", "SBC"],
-    link: "#",
-  },
-  {
-    title: "ROS + DDS Dataflow",
-    desc:
-      "Modular node-based dataflow with YAML configs, dynamic loading, and robust interprocess communication via DDS.",
-    tags: ["ROS", "DDS", "YAML", "Edge"],
-    link: "#",
+      "An MQTT 3.1.1 and 5 broker written in Rust for edge and cloud. It ships as a single binary with on-disk persistence, clustering, a SQL rule engine, and Sparkplug B support.",
+    tags: ["Rust", "MQTT 5", "Sparkplug B", "Edge"],
+    link: "https://github.com/kovaiedge/indiMQ",
   },
 ];
 
@@ -137,231 +126,208 @@ const PATENT = [
 ]
 
 
+const NAV = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#patent", label: "Patent" },
+  { href: "#contact", label: "Contact" },
+];
+
+// Roles after this many are collapsed until opened.
+const OPEN_ROLES = 3;
+
 // ---- UI helpers ----
-const container = "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8";
-const sectionTitle = (t: string) => (
-  <motion.h2
-    className="text-2xl sm:text-3xl font-semibold tracking-tight"
-    initial={{ opacity: 0, y: 8 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-  >
-    {t}
-  </motion.h2>
-);
+const container = "max-w-6xl mx-auto px-5 sm:px-8";
+
+function Section({ id, title, className = "", children }: { id: string; title: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className={`py-14 sm:py-20 ${className}`}>
+      <div className={container}>
+        <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-bold tracking-tight">{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function Points({ points }: { points: string[] }) {
+  return (
+    <ul className="mt-4 list-disc pl-5 space-y-2 text-muted marker:text-accent max-w-prose">
+      {points.map((p) => <li key={p}>{p}</li>)}
+    </ul>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 bg-brand text-white">
+      <div className={`${container} h-16 flex items-center justify-between gap-4`}>
+        <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-3 font-semibold">
+          <img src="/web-app-manifest-192x192.png" alt="" width={36} height={36} className="rounded-lg" />
+          {PROFILE.name}
+        </a>
+        <nav aria-label="Main" className="hidden md:flex gap-1">
+          {NAV.map((n) => (
+            <a key={n.href} href={n.href} className="px-3 py-2.5 rounded-lg text-sm text-white/85 hover:text-white hover:bg-white/10">{n.label}</a>
+          ))}
+        </nav>
+        <button
+          type="button"
+          className="md:hidden size-11 -mr-2 grid place-items-center rounded-lg hover:bg-white/10"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="md:hidden absolute inset-x-0 top-full bg-brand border-y border-white/15 px-5 pb-4 shadow-lg">
+        {NAV.map((n) => (
+          <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lg">{n.label}</a>
+        ))}
+      </nav>
+    </header>
+  );
+}
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 text-zinc-100">
-      {/* Header / Hero */}
-      <header className="border-b border-zinc-800/60 sticky top-0 backdrop-blur supports-[backdrop-filter]:bg-zinc-950/70 z-50">
-        <div className={`${container} py-4 flex items-center justify-between`}>
-          <div className="flex items-center gap-3">
-            <div className="size-9 rounded-2xl bg-zinc-800 grid place-items-center">
-              <img src="/web-app-manifest-512x512.png" alt="icon" className="w-9 h-9 rounded-lg" />
+    <div id="top">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] focus:m-2 focus:px-4 focus:py-3 focus:rounded-lg focus:bg-white focus:text-zinc-900">Skip to content</a>
+      <Header />
 
-            </div>
-            <div>
-              <div className="text-base font-semibold">{PROFILE.name}</div>
-              <div className="text-xs text-zinc-400">{PROFILE.tagline}</div>
+      <main id="main">
+        {/* Hero */}
+        <section className="bg-brand text-white relative">
+          <div className={`${container} md:min-h-[34rem] flex items-center`}>
+            <div className="py-12 md:py-16 md:w-1/2 md:pr-10">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">{PROFILE.name}</h1>
+              <p className="mt-4 text-lg font-semibold text-highlight">{PROFILE.role}</p>
+              <p className="mt-4 text-white/90 text-lg leading-relaxed max-w-prose">{PROFILE.about}</p>
+              <p className="mt-4 inline-flex items-center gap-1.5 text-white/80"><MapPin className="w-4 h-4" aria-hidden /> {PROFILE.location}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href="#projects" variant="light">See my projects</ButtonLink>
+                <ButtonLink href={PROFILE.links.resume} target="_blank" rel="noreferrer" variant="outline-light">Download resume</ButtonLink>
+              </div>
             </div>
           </div>
-          <nav className="hidden sm:flex items-center gap-3">
-            <a href="#about" className="text-sm text-zinc-300 hover:text-white">About</a>
-            <a href="#skills" className="text-sm text-zinc-300 hover:text-white">Skills</a>
-            <a href="#experience" className="text-sm text-zinc-300 hover:text-white">Experience</a>
-            <a href="#certifications" className="text-sm text-zinc-300 hover:text-white">Certification</a>
-            <a href="#patent" className="text-sm text-zinc-300 hover:text-white">Patent</a>
-            <a href="#contact" className="text-sm text-zinc-300 hover:text-white">Contact</a>
-          </nav>
-        </div>
-      </header>
+          <img
+            src="/me-1000.webp"
+            alt={`Portrait of ${PROFILE.name}`}
+            width={1000}
+            height={1000}
+            className="w-full aspect-[5/4] object-cover object-[50%_20%] md:absolute md:inset-y-0 md:right-0 md:w-[46%] md:h-full md:aspect-auto"
+          />
+        </section>
 
-      {/* Hero Section */}
-      <section className="py-14 sm:py-20">
-        <div className={container}>
-          <motion.div
-            className="grid md:grid-cols-2 gap-8 items-center"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div>
-              <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
-                Hi, I'm <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-cyan-300">{PROFILE.name}</span>
-              </h1>
-              <p className="mt-4 text-zinc-300 text-base sm:text-lg max-w-prose">
-                {PROFILE.about}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Button asChild className="rounded-2xl">
-                  <a href={PROFILE.links.resume} target="_blank" rel="noreferrer">Download Resume</a>
-                </Button>
-                <Button variant="secondary" asChild className="rounded-2xl">
-                  <a href="#experience">View Experience</a>
-                </Button>
-              </div>
-              <div className="mt-6 flex items-center gap-4 text-zinc-300">
-                <span className="inline-flex items-center gap-1 text-sm"><MapPin className="w-4 h-4" /> {PROFILE.location}</span>
-                <a href={PROFILE.links.github} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="GitHub"><Github className="w-5 h-5" /></a>
-                <a href={PROFILE.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-white" aria-label="LinkedIn"><Linkedin className="w-5 h-5" /></a>
-                <a href={PROFILE.links.email} className="hover:text-white" aria-label="Email"><Mail className="w-5 h-5" /></a>
-              </div>
-            </div>
-            <div className="relative">
-              <motion.div
-                className="aspect-square rounded-3xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/10 border border-zinc-800 p-1"
-                initial={{ scale: 0.95, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.8 }}
-              >
-                <div className="h-full w-full rounded-2xl bg-zinc-900 grid place-items-center overflow-hidden">
-                  <img
-                    src="/me.jpg" 
-                    alt="My Photo" 
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
-                </div>
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="py-10 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("About")}
-          <p className="mt-4 text-zinc-300 max-w-3xl">
-            I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows that make AI-in-the-loop decisions reliable at the edge. Recently, I've been building a Rust core with C adapters, containerized services, and schema-driven configs to scale across devices.
+        <Section id="about" title="About">
+          <p className="mt-5 text-xl leading-relaxed max-w-3xl">
+            I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows. I currently work on battery energy storage systems at Fluence Energy. Outside work, I build open-source software: IndiMQ, an MQTT broker written in Rust, and OpenFriday, a private assistant for Android.
           </p>
-        </div>
-      </section>
+        </Section>
 
-      {/* Skills */}
-      <section id="skills" className="py-10 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("Core Skills")}
-          <div className="mt-6 flex flex-wrap gap-2">
+        <Section id="skills" title="Skills" className="bg-surface">
+          <p className="mt-4 text-muted text-lg">What I work with, from the device to the cloud, including battery energy storage (BESS).</p>
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
             {SKILLS.map((s, i) => (
-              <Badge key={i} className="rounded-xl px-3 py-1.5 flex items-center gap-1">
-                {s.icon}
-                <span className="text-sm">{s.text}</span>
-              </Badge>
+              <li key={s.stage}>
+                <div className="flex items-center gap-3">
+                  <span className="size-3 rounded-full bg-accent" aria-hidden />
+                  <h3 className="text-xl font-bold">{s.stage}</h3>
+                  {i < SKILLS.length - 1 && <span className="hidden lg:block h-0.5 flex-1 -mr-8 bg-line" aria-hidden />}
+                </div>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {s.items.map((t) => <li key={t}><Badge>{t}</Badge></li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </Section>
+
+        <Section id="projects" title="Open-source projects">
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            {PROJECTS.map((p) => (
+              <a key={p.title} href={p.link} target="_blank" rel="noreferrer" className="group flex flex-col rounded-2xl bg-surface p-6 sm:p-8 hover:bg-brand hover:text-white transition-colors">
+                <h3 className="text-2xl font-bold flex items-center justify-between gap-3">
+                  {p.title}
+                  <ArrowUpRight className="w-6 h-6 shrink-0" aria-hidden />
+                </h3>
+                <p className="mt-3 text-muted group-hover:text-white/90 leading-relaxed">{p.desc}</p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {p.tags.map((t) => <Badge key={t} className="group-hover:bg-white/15 group-hover:text-white group-hover:border-transparent">{t}</Badge>)}
+                </div>
+                <span className="mt-auto pt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-white"><Github className="w-4 h-4" aria-hidden /> View on GitHub</span>
+              </a>
             ))}
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* Experience */}
-      <section id="experience" className="py-10 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("Experience")}
-          <div className="mt-6 grid md:grid-cols-2 gap-6">
+        <Section id="experience" title="Experience" className="bg-surface">
+          <ol className="mt-8 divide-y divide-line border-y border-line">
             {EXPERIENCE.map((e, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.05 }}>
-                <Card className="rounded-2xl">
-                  <CardHeader>
-                    <CardTitle className="text-lg flex items-center justify-between">
-                      <span>{e.role}</span>
-                      <span className="text-xs text-zinc-400">{e.period}</span>
-                    </CardTitle>
-                    <div className="text-sm text-zinc-400">{e.org}</div>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="list-disc pl-5 space-y-2 text-zinc-300 text-sm">
-                      {e.points.map((p, j) => <li key={j}>{p}</li>)}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
+              <li key={e.org} className="py-7 grid md:grid-cols-[12rem_minmax(0,1fr)] gap-x-10 gap-y-1">
+                <div className="text-muted md:pt-1">{e.period}</div>
+                {i < OPEN_ROLES ? (
+                  <div>
+                    <h3 className="text-xl font-bold">{e.role}</h3>
+                    <div className="font-medium text-accent">{e.org}</div>
+                    <Points points={e.points} />
+                  </div>
+                ) : (
+                  <details className="group">
+                    <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden flex items-start justify-between gap-4">
+                      <span>
+                        <span role="heading" aria-level={3} className="block text-xl font-bold">{e.role}</span>
+                        <span className="block font-medium text-accent">{e.org}</span>
+                      </span>
+                      <ChevronDown className="w-6 h-6 mt-1 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden />
+                    </summary>
+                    <Points points={e.points} />
+                  </details>
+                )}
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </Section>
 
-      {/* Projects */}
-      {/* <section id="projects" className="py-10 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("Projects")}
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {PROJECTS.map((p, i) => (
-              <motion.a
-                key={i}
-                href={p.link}
-                target={p.link.startsWith("http") ? "_blank" : undefined}
-                rel={p.link.startsWith("http") ? "noreferrer" : undefined}
-                className="block"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: i * 0.04 }}
-              >
-                <Card className="h-full">
-                  <CardHeader>
-                    <CardTitle className="text-lg">{p.title}</CardTitle>
-                    <p className="text-sm text-zinc-400">{p.desc}</p>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      {p.tags.map((t, k) => (
-                        <Badge key={k}>{t}</Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.a>
-            ))}
-          </div>
+        <div className={`${container} grid md:grid-cols-2 gap-x-16 gap-y-12 py-14 sm:py-20`}>
+          <section id="patent" aria-labelledby="patent-title">
+            <h2 id="patent-title" className="text-3xl font-bold tracking-tight">Patent</h2>
+            {PATENT.map((p) => <p key={p} className="mt-5 text-muted leading-relaxed">{p}</p>)}
+          </section>
+          <section id="certifications" aria-labelledby="certifications-title">
+            <h2 id="certifications-title" className="text-3xl font-bold tracking-tight">Certifications</h2>
+            <ul className="mt-5 space-y-4 text-muted leading-relaxed">
+              {CERTS.map((c) => <li key={c}>{c}</li>)}
+            </ul>
+          </section>
         </div>
-      </section> */}
+      </main>
 
-      {/* Certifications */}
-      <section id="certifications" className="py-10 border-t border-zinc-800/60">
+      <footer id="contact" className="bg-brand text-white py-14 sm:py-20">
         <div className={container}>
-          {sectionTitle("Certifications")}
-          <div className="mt-4 flex flex-wrap gap-2">
-            {CERTS.map((c, i) => (
-              <Badge key={i}>{c}</Badge>
-            ))}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Contact</h2>
+          <p className="mt-4 text-lg text-white/90 max-w-prose">Get in touch about industrial IoT, MQTT, or my open-source projects.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href={PROFILE.links.email} variant="light"><Mail className="w-4 h-4" aria-hidden /> Email me</ButtonLink>
+            <ButtonLink href={PROFILE.links.linkedin} target="_blank" rel="noreferrer" variant="outline-light"><Linkedin className="w-4 h-4" aria-hidden /> LinkedIn</ButtonLink>
+            <ButtonLink href={PROFILE.links.github} target="_blank" rel="noreferrer" variant="outline-light"><Github className="w-4 h-4" aria-hidden /> GitHub</ButtonLink>
           </div>
+          <p className="mt-12 text-sm text-white/75">© {new Date().getFullYear()} {PROFILE.name}</p>
         </div>
-      </section>
-
-      {/* Patent */}
-      <section id="patent" className="py-10 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("Patent")}
-          <div className="mt-4 flex flex-wrap gap-2">
-            {PATENT.map((c, i) => (
-              <Badge key={i}>{c}</Badge>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="py-14 border-t border-zinc-800/60">
-        <div className={container}>
-          {sectionTitle("Contact")}
-          <p className="mt-4 text-zinc-300 max-w-2xl">
-            I'm open to Embedded/IoT, Edge AI, and systems roles. If my work aligns with your needs, drop a note and I'll get back soon.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild className="rounded-2xl">
-              <a href={PROFILE.links.email}><Mail className="w-4 h-4 mr-2" /> Email Me</a>
-            </Button>
-            <Button asChild variant="secondary" className="rounded-2xl">
-              <a href={PROFILE.links.linkedin} target="_blank" rel="noreferrer"><Linkedin className="w-4 h-4 mr-2" /> LinkedIn</a>
-            </Button>
-            <Button asChild variant="secondary" className="rounded-2xl">
-              <a href={PROFILE.links.github} target="_blank" rel="noreferrer"><Github className="w-4 h-4 mr-2" /> GitHub</a>
-            </Button>
-          </div>
-          <div className="mt-8 text-xs text-zinc-500">© {new Date().getFullYear()} {PROFILE.name}. Built with React + Tailwind.</div>
-        </div>
-      </section>
+      </footer>
     </div>
   );
 }

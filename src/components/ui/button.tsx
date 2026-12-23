@@ -1,16 +1,14 @@
 import React from 'react'
 
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  asChild?: boolean;
-  variant?: 'default' | 'secondary';
-  className?: string;
+type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+  variant: 'light' | 'outline-light';
 };
 
-export function Button({ asChild, variant = 'default', className = '', children, ...props }: Props) {
-  const base = 'inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-sm font-medium border transition';
-  const styles = variant === 'secondary'
-    ? 'bg-zinc-800 border-zinc-700 text-zinc-100 hover:bg-zinc-700'
-    : 'bg-white text-zinc-900 border-transparent hover:bg-zinc-200';
-  if (asChild) return <span className={`${base} ${styles} ${className}`}>{children}</span>;
-  return <button className={`${base} ${styles} ${className}`} {...props}>{children}</button>;
+// A link styled as a button, for use on the brand colour. The whole shape is clickable.
+export function ButtonLink({ variant, className = '', children, ...props }: Props) {
+  const base = 'inline-flex items-center gap-2 min-h-11 px-5 rounded-xl font-semibold border transition-colors';
+  const styles = variant === 'light'
+    ? 'bg-white text-brand border-white hover:bg-highlight hover:border-highlight'
+    : 'border-white/50 text-white hover:bg-white/10';
+  return <a className={`${base} ${styles} ${className}`} {...props}>{children}</a>;
 }

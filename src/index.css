@@ -1,7 +1,58 @@
+@import "@fontsource-variable/archivo";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Colours as RGB channels so Tailwind opacity utilities work. Dark values follow the device setting. */
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
+  --page: 255 255 255;
+  --surface: 238 246 245;
+  --ink: 14 32 34;
+  --muted: 68 90 92;
+  --line: 203 221 220;
+  --accent: 10 106 108;
+  --brand: 11 74 79;
+  --highlight: 255 190 150;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: 11 21 23;
+    --surface: 18 33 36;
+    --ink: 233 243 242;
+    --muted: 166 188 188;
+    --line: 42 66 69;
+    --accent: 110 212 206;
+    --brand: 9 61 66;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+  header :focus-visible,
+  footer :focus-visible,
+  .bg-brand :focus-visible {
+    outline-color: rgb(var(--highlight));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
