@@ -8,24 +8,24 @@
 :root {
   color-scheme: light dark;
   --page: 255 255 255;
-  --surface: 246 242 250;
-  --ink: 29 18 38;
-  --muted: 88 74 100;
-  --line: 221 211 230;
-  --accent: 106 13 173;
-  --brand: 75 10 125;
+  --surface: 238 246 245;
+  --ink: 14 32 34;
+  --muted: 68 90 92;
+  --line: 203 221 220;
+  --accent: 10 106 108;
+  --brand: 11 74 79;
   --highlight: 255 190 150;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: 20 13 27;
-    --surface: 31 21 41;
-    --ink: 243 237 248;
-    --muted: 190 176 203;
-    --line: 66 50 82;
-    --accent: 207 160 255;
-    --brand: 66 12 108;
+    --page: 11 21 23;
+    --surface: 18 33 36;
+    --ink: 233 243 242;
+    --muted: 166 188 188;
+    --line: 42 66 69;
+    --accent: 110 212 206;
+    --brand: 9 61 66;
   }
 }
 
