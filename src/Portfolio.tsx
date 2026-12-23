@@ -171,7 +171,7 @@ function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-brand text-white">
+    <header className="sticky top-0 z-50 bg-brand text-white dark:border-b dark:border-line">
       <div className={`${container} h-16 flex items-center justify-between gap-4`}>
         <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-3 font-semibold">
           <img src="/web-app-manifest-192x192.png" alt="" width={36} height={36} className="rounded-lg" />
@@ -210,10 +210,10 @@ export default function Portfolio() {
 
       <main id="main">
         {/* Hero */}
-        <section className="bg-brand text-white relative">
-          <div className={`${container} md:min-h-[34rem] flex items-center`}>
-            <div className="py-12 md:py-16 md:w-1/2 md:pr-10">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">{PROFILE.name}</h1>
+        <section className="bg-brand text-white">
+          <div className={`${container} py-12 md:py-20 grid md:grid-cols-2 items-center gap-10 lg:gap-14`}>
+            <div>
+              <h1 className="text-4xl sm:text-5xl md:text-[2.5rem] lg:text-6xl font-extrabold tracking-tight leading-[1.05]">{PROFILE.name}</h1>
               <p className="mt-4 text-lg font-semibold text-highlight">{PROFILE.role}</p>
               <p className="mt-4 text-white/90 text-lg leading-relaxed max-w-prose">{PROFILE.about}</p>
               <p className="mt-4 inline-flex items-center gap-1.5 text-white/80"><MapPin className="w-4 h-4" aria-hidden /> {PROFILE.location}</p>
@@ -222,17 +222,17 @@ export default function Portfolio() {
                 <ButtonLink href={PROFILE.links.resume} target="_blank" rel="noreferrer" variant="outline-light">Download resume</ButtonLink>
               </div>
             </div>
+            <img
+              src="/me-1200.webp"
+              alt={`Portrait of ${PROFILE.name}`}
+              width={1200}
+              height={1200}
+              className="w-full h-auto rounded-3xl border border-white/15"
+            />
           </div>
-          <img
-            src="/me-1000.webp"
-            alt={`Portrait of ${PROFILE.name}`}
-            width={1000}
-            height={1000}
-            className="w-full aspect-[5/4] object-cover object-[50%_20%] md:absolute md:inset-y-0 md:right-0 md:w-[46%] md:h-full md:aspect-auto"
-          />
         </section>
 
-        <Section id="about" title="About">
+        <Section id="about" title="About" className="dark:pt-0">
           <p className="mt-5 text-xl leading-relaxed max-w-3xl">
             I enjoy designing systems that bridge hardware and cloud: efficient firmware, secure messaging, and clean data flows. I currently work on battery energy storage systems at Fluence Energy. Outside work, I build open-source software: IndiMQ, an MQTT broker written in Rust, and OpenFriday, a private assistant for Android.
           </p>
@@ -259,16 +259,16 @@ export default function Portfolio() {
         <Section id="projects" title="Open-source projects">
           <div className="mt-8 grid md:grid-cols-2 gap-6">
             {PROJECTS.map((p) => (
-              <a key={p.title} href={p.link} target="_blank" rel="noreferrer" className="group flex flex-col rounded-2xl bg-surface p-6 sm:p-8 hover:bg-brand hover:text-white transition-colors">
+              <a key={p.title} href={p.link} target="_blank" rel="noreferrer" className="group flex flex-col rounded-2xl bg-surface border border-line p-6 sm:p-8 hover:border-accent transition-colors">
                 <h3 className="text-2xl font-bold flex items-center justify-between gap-3">
                   {p.title}
                   <ArrowUpRight className="w-6 h-6 shrink-0" aria-hidden />
                 </h3>
-                <p className="mt-3 text-muted group-hover:text-white/90 leading-relaxed">{p.desc}</p>
+                <p className="mt-3 text-muted leading-relaxed">{p.desc}</p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tags.map((t) => <Badge key={t} className="group-hover:bg-white/15 group-hover:text-white group-hover:border-transparent">{t}</Badge>)}
+                  {p.tags.map((t) => <Badge key={t}>{t}</Badge>)}
                 </div>
-                <span className="mt-auto pt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:text-white"><Github className="w-4 h-4" aria-hidden /> View on GitHub</span>
+                <span className="mt-auto pt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline underline-offset-4"><Github className="w-4 h-4" aria-hidden /> View on GitHub</span>
               </a>
             ))}
           </div>
@@ -316,7 +316,7 @@ export default function Portfolio() {
         </div>
       </main>
 
-      <footer id="contact" className="bg-brand text-white py-14 sm:py-20">
+      <footer id="contact" className="bg-brand text-white dark:border-t dark:border-line py-14 sm:py-20">
         <div className={container}>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Contact</h2>
           <p className="mt-4 text-lg text-white/90 max-w-prose">Get in touch about industrial IoT, MQTT, or my open-source projects.</p>
