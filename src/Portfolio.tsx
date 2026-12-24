@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronDown, Github, Linkedin, Mail, MapPin, Menu, X } from "lucide-react";
+import { ArrowUpRight, BatteryCharging, ChevronDown, Cloud, Code2, Cpu, Github, Linkedin, Mail, MapPin, Menu, Workflow, X } from "lucide-react";
 import { ButtonLink } from "./components/ui/button";
 import { Badge } from "./components/ui/badge";
 
@@ -18,12 +18,16 @@ const PROFILE = {
   }
 };
 
-// Ordered as data travels: from the device, over the network, to the edge and the cloud.
+const MAIN_SKILLS = {
+  title: "Battery energy storage (BESS) and industrial protocols",
+  items: ["Modbus", "OPC UA", "MQTT", "LoRaWAN", "HTTP", "Protocol conversion"],
+};
+
 const SKILLS = [
-  { stage: "Device", items: ["Embedded C", "Zephyr / RTOS", "Yocto / Buildroot"] },
-  { stage: "Network", items: ["Modbus", "OPC UA", "MQTT", "HTTP", "LoRaWAN", "Protocol conversion"] },
-  { stage: "Edge", items: ["Rust", "Python", "Containers", "TensorFlow / Edge AI"] },
-  { stage: "Cloud", items: ["Azure IoT", "AWS IoT Core", "Eclipse IoT", "Solution architecture", "Microservice orchestration", "Data flow management"] },
+  { icon: Code2, title: "Languages", items: ["Rust", "Python", "Embedded C"] },
+  { icon: Cpu, title: "Embedded and edge", items: ["Zephyr / RTOS", "Yocto / Buildroot", "Containers", "TensorFlow / Edge AI"] },
+  { icon: Cloud, title: "Cloud", items: ["Azure IoT", "AWS IoT Core", "Eclipse IoT"] },
+  { icon: Workflow, title: "Architecture", items: ["Solution architecture", "Microservice orchestration", "Data flow management"] },
 ];
 
 const EXPERIENCE = [
@@ -239,21 +243,26 @@ export default function Portfolio() {
         </Section>
 
         <Section id="skills" title="Skills" className="bg-surface">
-          <p className="mt-4 text-muted text-lg">What I work with, from the device to the cloud, including battery energy storage (BESS).</p>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {SKILLS.map((s, i) => (
-              <li key={s.stage}>
-                <div className="flex items-center gap-3">
-                  <span className="size-3 rounded-full bg-accent" aria-hidden />
-                  <h3 className="text-xl font-bold">{s.stage}</h3>
-                  {i < SKILLS.length - 1 && <span className="hidden lg:block h-0.5 flex-1 -mr-8 bg-line" aria-hidden />}
-                </div>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {s.items.map((t) => <li key={t}><Badge>{t}</Badge></li>)}
+          <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div className="col-span-2 lg:col-span-4 rounded-2xl bg-page border border-line p-5 sm:p-8 grid lg:grid-cols-2 gap-x-12 gap-y-6 lg:items-center">
+              <div className="flex items-center gap-4">
+                <span className="size-12 shrink-0 grid place-items-center rounded-xl bg-accent text-page"><BatteryCharging className="w-6 h-6" aria-hidden /></span>
+                <h3 className="text-xl sm:text-2xl font-bold leading-tight">{MAIN_SKILLS.title}</h3>
+              </div>
+              <ul className="grid grid-cols-2 sm:grid-cols-[auto_auto_auto] gap-x-4 gap-y-3 sm:text-lg font-medium">
+                {MAIN_SKILLS.items.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+            {SKILLS.map(({ icon: Icon, title, items }) => (
+              <div key={title} className="rounded-2xl bg-page border border-line p-4 sm:p-6">
+                <Icon className="w-7 h-7 text-accent" aria-hidden />
+                <h3 className="mt-4 text-lg font-bold">{title}</h3>
+                <ul className="mt-3 space-y-2 text-[15px] sm:text-base leading-snug text-muted">
+                  {items.map((t) => <li key={t}>{t}</li>)}
                 </ul>
-              </li>
+              </div>
             ))}
-          </ol>
+          </div>
         </Section>
 
         <Section id="projects" title="Open-source projects">
